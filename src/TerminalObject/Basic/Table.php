@@ -135,6 +135,10 @@ class Table extends BasicTerminalObject
      */
     public function result()
     {
+        if (!$this->data) {
+            return [];
+        }
+
         $this->column_widths = $this->getColumnWidths();
         $this->table_width   = $this->getWidth();
         $this->border        = $this->getBorder();

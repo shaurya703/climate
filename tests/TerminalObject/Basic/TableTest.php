@@ -33,6 +33,18 @@ class TableTest extends TestBase
      * @test
      * @doesNotPerformAssertions
      */
+    public function it_outputs_nothing_for_an_empty_array()
+    {
+        $this->output->shouldReceive('write')->never();
+        $this->shouldHavePersisted();
+
+        $this->cli->table([]);
+    }
+
+    /**
+     * @test
+     * @doesNotPerformAssertions
+     */
     public function it_can_output_an_array_of_objects_table()
     {
         $this->shouldWrite("\e[m-------------------------------------\e[0m");

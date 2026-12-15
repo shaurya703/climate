@@ -35,6 +35,10 @@ class Columns extends BasicTerminalObject
      */
     public function result()
     {
+        if (!$this->data) {
+            return [];
+        }
+
         $keys      = array_keys($this->data);
         $first_key = reset($keys);
 
@@ -172,7 +176,7 @@ class Columns extends BasicTerminalObject
      */
     protected function setColumnCount($column_width)
     {
-        $this->column_count = (int) floor($this->util->width() / $column_width);
+        $this->column_count = max(1, (int) floor($this->util->width() / $column_width));
     }
 
     /**

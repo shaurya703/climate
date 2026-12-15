@@ -80,6 +80,31 @@ class ColumnsTest extends TestBase
      * @test
      * @doesNotPerformAssertions
      */
+    public function it_outputs_nothing_for_an_empty_array()
+    {
+        $this->output->shouldReceive('write')->never();
+        $this->shouldHavePersisted();
+
+        $this->cli->columns([]);
+    }
+
+    /**
+     * @test
+     * @doesNotPerformAssertions
+     */
+    public function it_can_output_an_item_wider_than_the_terminal_in_one_column()
+    {
+        $this->shouldWrite("\e[m" . str_repeat('x', 100) . "\e[0m");
+        $this->shouldWrite("\e[mb\e[0m");
+        $this->shouldHavePersisted();
+
+        $this->cli->columns([str_repeat('x', 100), 'b']);
+    }
+
+    /**
+     * @test
+     * @doesNotPerformAssertions
+     */
     public function it_can_output_less_items_than_columns()
     {
         $this->shouldWrite("\e[mthis\e[0m");
